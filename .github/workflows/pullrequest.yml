@@ -1,5 +1,8 @@
-name: Reviewdog checks 
+name: Reviewdog checks
 on: [pull_request]
 jobs:
   call-pr-common:
     uses: TeamMonumenta/monumenta-automation/.github/workflows/plugin_pr_common.yml@master
+    with:
+      # The code from upstream has thousands of old warnings: report and fail only for changed lines
+      filter-mode: added
